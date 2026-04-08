@@ -52,11 +52,6 @@ EXPOSE 8080
 
 USER appuser
 
-# ── Health check ──────────────────────────────────────────────────────────────
-# Cloud Run also has its own liveness probe, but this gives local `docker run` visibility.
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost:${PORT}/health || exit 1
-
 # ── Entrypoint ────────────────────────────────────────────────────────────────
 # Use a unified entrypoint script so the same image can be backend or frontend
 COPY --chown=appuser:appgroup scripts/run.sh /app/run.sh

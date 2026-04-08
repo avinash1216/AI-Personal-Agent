@@ -1,0 +1,25 @@
+# Standard ignores
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Ensure our deployment script is ALWAYS included
+!scripts/
+!scripts/run.sh
+
+# Dockerfile and other essentials must stay
+!Dockerfile
+!.dockerignore
+!main.py
+!streamlit_app.py
+!requirements.txt
+!api/
+!agents/
+!db/
+!models/
+!tools/
+!firestore.indexes.json

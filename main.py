@@ -94,6 +94,10 @@ def create_app() -> FastAPI:
             content={"success": False, "error": "Internal server error", "detail": str(exc)},
         )
 
+    @app.get("/health", tags=["system"])
+    async def health():
+        return {"status": "ok"}
+
     app.include_router(router, prefix="/api/v1")
 
     return app
