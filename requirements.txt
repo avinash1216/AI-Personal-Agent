@@ -1,0 +1,11 @@
+google-adk
+google-cloud-firestore
+google-auth
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+streamlit
