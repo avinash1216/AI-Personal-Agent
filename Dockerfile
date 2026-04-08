@@ -47,14 +47,21 @@ ENV PORT=8080 \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
-# Expose the port (documentation only — Cloud Run uses PORT env var)
+# ── App configuration ────────────────────────────────────────────────────────
+ENV PORT=8080 \
+    SERVICE_TYPE=backend \
+    APP_ENV=production \
+    PYTHONUNBUFFERED=1
+
 EXPOSE 8080
-
-# ── Entrypoint ────────────────────────────────────────────────────────────────
-# Use a unified entrypoint script so the same image can be backend or frontend
-COPY scripts/run.sh /app/run.sh
-RUN sed -i 's/\r$//' /app/run.sh && chmod +x /app/run.sh && chown appuser:appgroup /app/run.sh
-
 USER appuser
 
-ENTRYPOINT ["/app/run.sh"]
+# ── Dynamic Entrypoint ────────────────────────────────────────────────────────
+# Bypassing external shell scripts entirely avoids Windows CRLF line-ending bugs.
+CMD sh -c "if [ \"$SERVICE_TYPE\" = \"frontend\" ]; then \
+             echo '🚀 Starting Frontend (Streamlit) on port '${PORT}; \
+             exec streamlit run streamlit_app.py --server.port ${PORT} --server.address 0.0.0.0; \
+           else \
+             echo '🚀 Starting Backend (FastAPI) on port '${PORT}; \
+             exec uvicorn main:app --host 0.0.0.0 --port ${PORT} --workers 1 --loop uvloop; \
+           fi"
