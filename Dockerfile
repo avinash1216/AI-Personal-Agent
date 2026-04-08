@@ -50,11 +50,11 @@ ENV PORT=8080 \
 # Expose the port (documentation only — Cloud Run uses PORT env var)
 EXPOSE 8080
 
-USER appuser
-
 # ── Entrypoint ────────────────────────────────────────────────────────────────
 # Use a unified entrypoint script so the same image can be backend or frontend
-COPY --chown=appuser:appgroup scripts/run.sh /app/run.sh
-RUN sed -i 's/\r$//' /app/run.sh && chmod +x /app/run.sh
+COPY scripts/run.sh /app/run.sh
+RUN sed -i 's/\r$//' /app/run.sh && chmod +x /app/run.sh && chown appuser:appgroup /app/run.sh
+
+USER appuser
 
 ENTRYPOINT ["/app/run.sh"]
