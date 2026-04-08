@@ -55,6 +55,6 @@ USER appuser
 # ── Entrypoint ────────────────────────────────────────────────────────────────
 # Use a unified entrypoint script so the same image can be backend or frontend
 COPY --chown=appuser:appgroup scripts/run.sh /app/run.sh
-RUN chmod +x /app/run.sh
+RUN sed -i 's/\r$//' /app/run.sh && chmod +x /app/run.sh
 
 ENTRYPOINT ["/app/run.sh"]
