@@ -7,15 +7,15 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# Virtual Environments
+# Virtual Environments (Standard patterns)
 .venv/
 venv/
 env/
-bin/
-lib/
-share/
-Include/
-Scripts/
+/Include/
+/Scripts/
+/bin/
+/lib/
+/share/
 
 # Environment Variables & Secrets
 .env
